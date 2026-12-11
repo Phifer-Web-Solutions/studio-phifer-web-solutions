@@ -33,6 +33,28 @@ export default defineType({
       type: 'string',
     }),
     defineField({
+      name: 'clientStatus',
+      title: 'Client status',
+      description: 'Past clients move to the end of the portfolio, get a "Past project" label, and never show a website link.',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Current client', value: 'current' },
+          { title: 'Past client', value: 'past' },
+        ],
+        layout: 'radio',
+        direction: 'horizontal',
+      },
+      initialValue: 'current',
+    }),
+    defineField({
+      name: 'websiteUrl',
+      title: 'Website',
+      description: 'Shown as "Visit site" on the project page for current clients. Ask the client before adding it.',
+      type: 'url',
+      validation: (Rule) => Rule.uri({ scheme: ['https', 'http'] }),
+    }),
+    defineField({
       name: 'featured',
       title: 'Featured',
       description: 'Featured projects appear first in the grid',
@@ -63,11 +85,11 @@ export default defineType({
     }),
   ],
   preview: {
-    select: { title: 'title', category: 'category', logo: 'logo' },
-    prepare({ title, category, logo }) {
+    select: { title: 'title', category: 'category', logo: 'logo', clientStatus: 'clientStatus' },
+    prepare({ title, category, logo, clientStatus }) {
       return {
         title: title || 'Untitled',
-        subtitle: category || undefined,
+        subtitle: [clientStatus === 'past' ? 'Past client' : null, category].filter(Boolean).join(' · ') || undefined,
         media: logo || HiRocketLaunch,
       };
     },
