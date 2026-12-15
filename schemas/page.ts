@@ -31,6 +31,16 @@ const heroSection = {
         defineField({ name: 'url', title: 'Button Link', type: 'string' }),
       ],
     }),
+    defineField({
+      name: 'secondaryCta',
+      title: 'Secondary Link',
+      description: 'Optional text link under the button, for visitors the main button does not fit',
+      type: 'object',
+      fields: [
+        defineField({ name: 'label', title: 'Link Text', type: 'string' }),
+        defineField({ name: 'url', title: 'Link URL', type: 'string' }),
+      ],
+    }),
   ],
   preview: {
     select: { title: 'title' },
